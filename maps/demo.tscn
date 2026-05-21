@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://4q6dqmpomvm1"]
+
+[ext_resource type="Texture2D" uid="uid://im6cdf13t743" path="res://textures/ground/Grass001_1K_Color.png" id="1_a4mk7"]
+[ext_resource type="Texture2D" uid="uid://weqgi3f20ryw" path="res://textures/ground/Grass001_1K_AmbientOcclusion.png" id="2_grk2g"]
+[ext_resource type="Texture2D" uid="uid://tbtvtyq7oc2w" path="res://textures/ground/Grass001_1K_NormalGL.png" id="3_jwxyf"]
+[ext_resource type="Texture2D" uid="uid://b22jfdkirw1xh" path="res://textures/ground/Grass001_1K_Roughness.png" id="4_atvg1"]
+[ext_resource type="Script" uid="uid://b2fp3xm3kipif" path="res://addons/godot-rts-entity-controller/core/camera/scripts/RTS_CameraBoundary.gd" id="4_ds7ji"]
+[ext_resource type="PackedScene" uid="uid://onkjv52il88w" path="res://models/buildings/warehouse02_01.tscn" id="5_1vmev"]
+[ext_resource type="PackedScene" uid="uid://sya7vqumepex" path="res://models/buildings/warehouse02_02.tscn" id="6_eevsi"]
+[ext_resource type="PackedScene" uid="uid://b51b8jefusyp8" path="res://models/buildings/warehouse02_03.tscn" id="7_r5p38"]
+[ext_resource type="PackedScene" uid="uid://dxns1163ghsrp" path="res://models/garage00/garage00.tscn" id="8_a4mk7"]
+[ext_resource type="Script" uid="uid://cyod30bbiaj4g" path="res://scripts/navigation/RTS_ExtendedObstacle.gd" id="9_a4mk7"]
+[ext_resource type="PackedScene" uid="uid://c6vp8lkwpfaoe" path="res://models/garage01/garage01.tscn" id="9_grk2g"]
+[ext_resource type="Script" uid="uid://cs3asuvnhwr6" path="res://scripts/debug/CoordsGrid.gd" id="12_coords"]
+[ext_resource type="Script" uid="uid://ji12r2m2icqw" path="res://addons/godot-rts-entity-controller/core/camera/scripts/RTS_CameraStartPosition.gd" id="13_1vmev"]
+[ext_resource type="Script" uid="uid://pun2mn4mdrxf" path="res://scripts/debug/CameraDebugOverlay.gd" id="13_debug"]
+[ext_resource type="PackedScene" uid="uid://ddovhohy5upon" path="res://heavy_tank00/heavy_tank00.tscn" id="14_eevsi"]
+[ext_resource type="Script" uid="uid://bej4ppglfam5d" path="res://addons/godot-rts-entity-controller/core/spatial_hash/RTS_SpatialHashArea.gd" id="15_r5p38"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_horizon_color = Color(0.646, 0.656, 0.67, 1)
+ground_horizon_color = Color(0.646, 0.656, 0.67, 1)
+sun_angle_max = 23.66
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+background_energy_multiplier = 2.1
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(1024, 1, 1024)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olive"]
+albedo_color = Color(0.38, 0.45, 0.22, 1)
+albedo_texture = ExtResource("1_a4mk7")
+roughness_texture = ExtResource("4_atvg1")
+normal_enabled = true
+normal_texture = ExtResource("3_jwxyf")
+ao_enabled = true
+ao_texture = ExtResource("2_grk2g")
+uv1_scale = Vector3(50, 50, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_olive")
+size = Vector3(1024, 0.1, 1024)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_flat"]
+vertices = PackedVector3Array(0, 0, 0, 1024, 0, 0, 1024, 0, 1024, 0, 0, 1024)
+polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3)]
+agent_height = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jwxyf"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a4mk7"]
+size = Vector3(1024, 1, 1024)
+
+[node name="Demo" type="Node3D" unique_id=604277344]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1564219706]
+environment = SubResource("Environment_env")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=197478368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, 512)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1525410628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=237515955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=377070358]
+navigation_mesh = SubResource("NavigationMesh_flat")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1341774484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 511.21924, 1.9335861, 512.9297)
+script = ExtResource("4_ds7ji")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2079586648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5046937, 0)
+shape = SubResource("BoxShape3D_jwxyf")
+
+[node name="CoordsGrid" type="Node3D" parent="." unique_id=1919827870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, 512)
+script = ExtResource("12_coords")
+font_size = 24
+
+[node name="DebugCanvas" type="CanvasLayer" parent="." unique_id=1477015261]
+
+[node name="CameraDebugOverlay" type="Control" parent="DebugCanvas" unique_id=1045061458]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_debug")
+
+[node name="warehouse02_01" parent="." unique_id=930871104 instance=ExtResource("5_1vmev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 566.4562, 0, 547.092)
+
+[node name="RTS_ExtendedObstacle" type="NavigationObstacle3D" parent="warehouse02_01" unique_id=2109526487]
+height = 0.0
+script = ExtResource("9_a4mk7")
+auto_generate_on_ready = true
+metadata/_custom_type_script = "uid://cyod30bbiaj4g"
+
+[node name="warehouse02_02" parent="." unique_id=1101844977 instance=ExtResource("6_eevsi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.03584, 0, 77.73371)
+
+[node name="warehouse02_03" parent="." unique_id=839567684 instance=ExtResource("7_r5p38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 972.57025, 0, 943.46844)
+
+[node name="Garage00" parent="." unique_id=1738425271 instance=ExtResource("8_a4mk7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 999.9844, 0, 25.444443)
+
+[node name="Garage01" parent="." unique_id=1141544170 instance=ExtResource("9_grk2g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.84247, 0, 998.7986)
+
+[node name="RTS_CamerStartPosition" type="Node3D" parent="." unique_id=1729845111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 586.007, 38.872925, 616.288)
+script = ExtResource("13_1vmev")
+metadata/_custom_type_script = "uid://ji12r2m2icqw"
+
+[node name="Heavy Tank 00" parent="." unique_id=751456735 instance=ExtResource("14_eevsi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 568, 0.23119259, 586)
+
+[node name="RTS_SpatialHashArea" type="Area3D" parent="." unique_id=1311886315]
+script = ExtResource("15_r5p38")
+INIT_CELL_SIZE = 10.0
+auto_update_clients = true
+metadata/_custom_type_script = "uid://bej4ppglfam5d"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RTS_SpatialHashArea" unique_id=1380944751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, -0.501951, 512)
+shape = SubResource("BoxShape3D_a4mk7")

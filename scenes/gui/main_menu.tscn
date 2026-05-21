@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://bp734k0yhhsc6"]
+
+[ext_resource type="Script" uid="uid://bejaviw7ggo5d" path="res://scenes/gui/main_menu.gd" id="1_bw1rk"]
+
+[node name="MainMenu" type="Control" unique_id=69741704]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bw1rk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2090019203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.06, 1)
+
+[node name="Root" type="Control" parent="." unique_id=1538656324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=1017264906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer" unique_id=898419048]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SpacerTop" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=652809654]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Root/CenterContainer/VBoxContainer" unique_id=2123426587]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "RTS GAME"
+horizontal_alignment = 1
+
+[node name="SpacerTitleMode" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=747698101]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ModeContainer" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=2068057333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="SpacerModeMap" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=1631694263]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MapPanel" type="PanelContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=769115103]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/VBoxContainer/MapPanel" unique_id=2073941474]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/VBoxContainer/MapPanel/MarginContainer" unique_id=1426476978]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MapListHeader" type="Label" parent="Root/CenterContainer/VBoxContainer/MapPanel/MarginContainer/VBoxContainer" unique_id=112861767]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Available Maps:"
+
+[node name="MapListScroll" type="ScrollContainer" parent="Root/CenterContainer/VBoxContainer/MapPanel/MarginContainer/VBoxContainer" unique_id=422151962]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="MapListContainer" type="VBoxContainer" parent="Root/CenterContainer/VBoxContainer/MapPanel/MarginContainer/VBoxContainer/MapListScroll" unique_id=715625914]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SpacerMapConfig" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=1953780111]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ConfigPanel" type="PanelContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=1123833899]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/VBoxContainer/ConfigPanel" unique_id=1108747524]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer" unique_id=1806672390]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer" unique_id=125992469]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PlayerLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=821663395]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player: Human"
+
+[node name="FactionLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1575001068]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Faction:"
+
+[node name="FactionButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=751519212]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Republic"
+
+[node name="ColorLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=376775063]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Color:"
+
+[node name="ColorButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1590009212]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Red"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer" unique_id=1476547898]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OpponentLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1836929367]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opponent:"
+
+[node name="DifficultyButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ConfigPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1432999743]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "AI (Easy)"
+
+[node name="SpacerConfigStart" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=764813795]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartContainer" type="CenterContainer" parent="Root/CenterContainer/VBoxContainer" unique_id=1252107536]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="StartButton" type="Button" parent="Root/CenterContainer/VBoxContainer/StartContainer" unique_id=599022544]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "START GAME"
+
+[node name="SpacerBottom" type="Control" parent="Root/CenterContainer/VBoxContainer" unique_id=1600484371]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="Root" unique_id=1409925958]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -633.0
+offset_right = -11.0
+offset_bottom = -594.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "X"
+
+[connection signal="pressed" from="Root/CenterContainer/VBoxContainer/StartContainer/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Root/CloseButton" to="." method="_on_close_pressed"]
